@@ -2,11 +2,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Briefcase, Download, User } from "lucide-react";
+import { MapPin, Briefcase } from "lucide-react";
 import Image from "next/image";  
 
 import { SITE_CONFIG, SKILLS, VARIANTS } from "@/constants";
 import Glass from "@/components/ui/Glass";
+import { sitePath } from "@/lib/site-path";
 
 const { fadeUp, stagger } = VARIANTS;
 
@@ -36,7 +37,7 @@ export default function About() {
             <motion.div variants={fadeUp} className="lg:col-span-2">
               <Glass className="overflow-hidden h-full">
                 <div className="relative w-full h-full min-h-[480px] bg-white/[0.02]">
-                  <Image src="/profile.JPG" alt={SITE_CONFIG.name} fill className="object-cover" />
+                  <Image src={sitePath("/profile.JPG")} alt={SITE_CONFIG.name} fill className="object-cover" />
 
                   {/* Gradient overlays */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b14]/90 via-[#0b0b14]/20 to-transparent pointer-events-none" />

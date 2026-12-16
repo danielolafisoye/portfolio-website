@@ -149,7 +149,7 @@ export default function ChatTerminal({ isOpen, onClose }: ChatTerminalProps) {
     }
   }, [isOpen]);
 
-  // ── Send message via Server Action ──
+  // ── Send message to the Supabase Edge Function ──
   const handleSend = useCallback(
     async (text?: string) => {
       const userText = (text || input).trim();
@@ -174,7 +174,7 @@ export default function ChatTerminal({ isOpen, onClose }: ChatTerminalProps) {
           content: m.content,
         }));
 
-        let response = await sendChatMessage({ message: userText, history });
+        const response = await sendChatMessage({ message: userText, history });
 
         const assistantMessage: ChatMessage = {
           id: generateId(),

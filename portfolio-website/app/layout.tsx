@@ -6,6 +6,7 @@ import { GeistMono } from "geist/font/mono";
 
 import { SITE_CONFIG } from "@/constants";
 import { cn } from "@/lib/utils";
+import { sitePath } from "@/lib/site-path";
 import "./globals.css";
 
 // ─── SEO METADATA (Next.js 15 App Router) ────────────────────────────────
@@ -92,10 +93,8 @@ export default function RootLayout({
       <head>
         {/* Preconnect for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.json" />
+        <link rel="icon" href={sitePath("/favicon.ico")} sizes="any" />
+        <link rel="icon" href={sitePath("/favicon.svg")} type="image/svg+xml" />
       </head>
       <body
         className={cn(

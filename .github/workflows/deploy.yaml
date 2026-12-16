@@ -1,51 +1,62 @@
-name: Deploy website to S3
+name: Deploy portfolio to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
-
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  id-token: write
   contents: read
+  pages: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Build and deploy
+  build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
+      - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Setup Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: portfolio-website/package-lock.json
 
+      - name: Read GitHub Pages configuration
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Install dependencies
         working-directory: portfolio-website
         run: npm ci
 
-      - name: Build website
+      - name: Build static website
         working-directory: portfolio-website
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: npm run build
 
-      - name: Authenticate with AWS
-        uses: aws-actions/configure-aws-credentials@v6.2.3
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          role-to-assume: arn:aws:iam::058264130979:role/GitHubDanielWebsiteDeploy
-          aws-region: af-south-1
+          path: portfolio-website/out
 
-      - name: Upload website to S3
-        run: aws s3 sync portfolio-website/out/ s3://danielolafisoye.com/
-
-      - name: Invalidate CloudFront cache
-        run: |
-          aws cloudfront create-invalidation \
-            --distribution-id E4S06FKR947W7 \
-            --paths "/*"
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
