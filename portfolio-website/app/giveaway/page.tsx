@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   FormEvent,
   useEffect,
@@ -542,7 +543,7 @@ export default function GiveawayPage() {
       =============================================== */}
 
       <header className="nav">
-        <a
+        <Link
           href="/"
           className="brand"
           aria-label="DannySoftDev home"
@@ -555,7 +556,7 @@ export default function GiveawayPage() {
           <span>
             DANNYSOFTDEV
           </span>
-        </a>
+        </Link>
 
         <div className="nav-right">
           <span
@@ -1304,14 +1305,14 @@ export default function GiveawayPage() {
       =============================================== */}
 
       <footer className="footer">
-        <a
+        <Link
           href="/"
           className="footer-logo"
         >
           DANNY
           <br />
           SOFTDEV
-        </a>
+        </Link>
 
         <div className="footer-middle">
           <span>

@@ -18,8 +18,9 @@ import { FaTiktok } from "react-icons/fa";
 
 import { SITE_CONFIG } from "@/constants";
 import { GIVEAWAY_API_URL } from "@/lib/giveaway";
+import { sitePath } from "@/lib/site-path";
 
-const profilePhoto = "/links-profile.webp";
+const profilePhoto = sitePath("/links-profile.webp");
 
 const socials = [
   {
@@ -181,7 +182,7 @@ export default function LinksPage() {
 
         {showGiveaway && (
           <motion.a
-            href="/giveaway"
+            href={sitePath("/giveaway/")}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.12 }}
