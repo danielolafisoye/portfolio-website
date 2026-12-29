@@ -180,6 +180,31 @@ export default function LinksPage() {
           />
         </dialog>
 
+        <motion.a
+          href="https://dailycommit.co.za/#waitlist"
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.08 }}
+          whileHover={{ y: -4 }}
+          whileTap={{ scale: 0.985 }}
+          className="group relative mt-9 block w-full overflow-hidden rounded-[26px] bg-[#211936] px-5 py-6 text-white shadow-[0_18px_45px_rgba(51,35,89,0.25)] transition-shadow hover:shadow-[0_22px_52px_rgba(51,35,89,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600 sm:px-7"
+        >
+          <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-24 h-52 w-52 rounded-full bg-violet-400/30 blur-[65px]" />
+          <span className="relative block">
+            <span className="block text-sm font-semibold text-violet-200">DailyCommit</span>
+            <span className="mt-2 block text-[25px] font-bold leading-tight tracking-tight sm:text-[29px]">Find your path into tech</span>
+            <span className="mt-2 block max-w-[43ch] text-sm leading-5 text-violet-100/85">
+              Follow a career roadmap, learn in focused lessons, and build projects as you go.
+            </span>
+            <span className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-violet-200 px-5 text-sm font-bold text-[#211936] transition-colors group-hover:bg-white">
+              Join the waitlist <ArrowUpRight aria-hidden="true" size={17} />
+            </span>
+            <span className="mt-2.5 block text-xs text-violet-100/75">Get an email when we launch.</span>
+          </span>
+        </motion.a>
+
         {showGiveaway && (
           <motion.a
             href={sitePath("/giveaway/")}
@@ -188,7 +213,7 @@ export default function LinksPage() {
             transition={{ delay: 0.12 }}
             whileHover={{ y: -4 }}
             whileTap={{ scale: 0.985 }}
-            className="group relative mt-10 w-full overflow-hidden rounded-[24px] bg-[#171717] px-5 py-5 text-white shadow-[0_18px_55px_rgba(0,0,0,0.16)] transition-shadow duration-300 hover:shadow-[0_24px_70px_rgba(0,0,0,0.23)]"
+            className="group relative mt-4 w-full overflow-hidden rounded-[24px] bg-[#171717] px-5 py-5 text-white shadow-[0_18px_55px_rgba(0,0,0,0.16)] transition-shadow duration-300 hover:shadow-[0_24px_70px_rgba(0,0,0,0.23)]"
           >
             {/* Glow */}
             <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-[#dfff43]/25 blur-[55px] transition-all duration-500 group-hover:bg-[#dfff43]/35" />
